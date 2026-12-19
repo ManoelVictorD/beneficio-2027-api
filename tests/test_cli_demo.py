@@ -133,3 +133,12 @@ def test_modulo_main(monkeypatch):
         runpy.run_module("beneficio_2027_api", run_name="__main__")
     except SystemExit as exc:
         assert exc.code == 0
+
+
+def test_workflows_yaml_valido():
+    import yaml
+
+    arquivos = sorted((RAIZ / ".github" / "workflows").glob("*.yml"))
+    assert arquivos
+    for arquivo in arquivos:
+        yaml.safe_load(arquivo.read_text(encoding="utf-8"))

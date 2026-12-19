@@ -59,7 +59,7 @@ jobs:
         run: |
           python -m beneficio_2027_api valores
           python -m beneficio_2027_api calendario --final 1 --ano 2027 --mes 1
-      - name: Demo: checagens estáticas (A6/A7/A39)
+      - name: 'Demo: checagens estáticas (A6/A7/A39)'
         run: |
           test -z "$(grep -o 'http://' demo/index.html demo/app.js || true)"
           test -z "$(grep -o 'frame-ancestors' demo/index.html || true)"
@@ -96,7 +96,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Trava A51: validar config do Gitleaks
+      - name: 'Trava A51: validar config do Gitleaks'
         run: |
           if [ -f .gitleaks.toml ]; then
             if ! sed -n '/^\[extend\]/,/^\[/p' .gitleaks.toml | grep -q 'useDefault *= *true'; then

@@ -1,0 +1,15 @@
+services:
+  beneficio-2027-api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      BENEFICIO_ENV: prod
+      BENEFICIO_DOCS: "false"
+      BENEFICIO_WEBHOOK_SECRET: "troque-por-um-segredo-longo"
+      BENEFICIO_API_KEY: "troque-por-uma-chave-longa"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

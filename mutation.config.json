@@ -1,0 +1,65 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "limite-renda-um-quarto",
+      "arquivo": "src/beneficio_2027_api/core/valores.py",
+      "de": "\"limite-renda-bpc\": base // 4,",
+      "para": "\"limite-renda-bpc\": base // 3,",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_valores.py::test_limite_renda_bpc_um_quarto"
+      ]
+    },
+    {
+      "nome": "mei-cinco-por-cento",
+      "arquivo": "src/beneficio_2027_api/core/valores.py",
+      "de": "\"mei-inss\": base * 5 // 100,",
+      "para": "\"mei-inss\": base * 6 // 100,",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_valores.py::test_mei_cinco_por_cento"
+      ]
+    },
+    {
+      "nome": "calendario-final-um-primeiro",
+      "arquivo": "src/beneficio_2027_api/core/valores.py",
+      "de": "pagamento = ultimos_dias_uteis(ano, mes)[final - 1]",
+      "para": "pagamento = ultimos_dias_uteis(ano, mes)[final]",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_valores.py::test_calendario_finais_um_a_cinco"
+      ]
+    },
+    {
+      "nome": "marco-webhook-30",
+      "arquivo": "src/beneficio_2027_api/core/webhook.py",
+      "de": "MARCOS_DIAS = (30, 7, 1, 0)",
+      "para": "MARCOS_DIAS = (31, 7, 1, 0)",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_valores.py::test_webhook_eventos_e_assinatura"
+      ]
+    }
+  ]
+}

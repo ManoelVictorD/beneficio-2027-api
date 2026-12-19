@@ -1,0 +1,182 @@
+/* beneficio-2027-api: calendário de parede de agência.
+   Tokens: papel creme, azul tinta, laranja de carimbo, verde de
+   conferido. Nunca a paleta Armadaine. Ver docs/DESIGN.md. */
+:root {
+  --papel: #fdf6ec;
+  --folha: #fffdf7;
+  --tinta: #14456e;
+  --tinta-forte: #0d3252;
+  --tinta-suave: #3d5a73;
+  --laranja: #d96c1e;
+  --laranja-texto: #9a4a0e;
+  --verde: #27795b;
+  --verde-forte: #1c5c45;
+  --linha: #e3d3b8;
+  --raio: 14px;
+  --fonte-titulo: Georgia, "Times New Roman", serif;
+  --fonte-texto: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --espaco: 8px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta-forte);
+  font-family: var(--fonte-texto); line-height: 1.55;
+}
+.calendario-topo {
+  background:
+    radial-gradient(circle at 12px 12px, rgba(20, 69, 110, .14) 2px, transparent 3px) 0 0 / 36px 36px,
+    var(--folha);
+  border-bottom: 10px solid var(--laranja);
+  padding: 18px 20px 34px;
+}
+.espiral {
+  display: flex; justify-content: space-between; max-width: 1080px;
+  margin: 0 auto 14px; padding: 0 12px;
+}
+.espiral span {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--papel); border: 3px solid var(--tinta);
+}
+.linha-meses {
+  display: flex; gap: 8px; flex-wrap: wrap; max-width: 1080px; margin: 0 auto 22px;
+  font-weight: 800; letter-spacing: .22em; font-size: .78rem; color: var(--laranja-texto);
+}
+.linha-meses span {
+  border: 1.5px solid var(--linha); border-radius: 6px; padding: 5px 9px 5px 12px;
+  background: var(--papel);
+}
+h1, .contadores, .subtitulo, .nota-topo { max-width: 1080px; margin-left: auto; margin-right: auto; }
+h1 {
+  font-family: var(--fonte-titulo); font-weight: 800; color: var(--tinta);
+  font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; margin-top: 0; margin-bottom: 16px;
+}
+.subtitulo { font-size: 1.08rem; max-width: 840px; margin-left: max(0px, calc((100% - 1080px) / 2)); }
+.subtitulo strong { color: var(--laranja-texto); }
+.contadores { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+.contadores div {
+  background: var(--folha); color: var(--tinta-forte); border: 1.5px solid var(--linha);
+  border-top: 8px solid var(--verde); border-radius: var(--raio);
+  padding: 14px 20px; min-width: 170px;
+}
+.contadores strong {
+  display: block; font-family: var(--fonte-titulo); font-size: 1.8rem; line-height: 1.1;
+  color: var(--tinta);
+}
+.contadores span { font-size: .92rem; color: var(--tinta-suave); }
+.nota-topo { margin-top: 14px; font-size: .92rem; color: var(--tinta-suave); }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
+.faixa {
+  background: var(--folha); border-left: 6px solid var(--laranja); border-radius: 8px;
+  padding: 14px 18px; margin-bottom: 26px;
+}
+h2 { font-family: var(--fonte-titulo); color: var(--tinta); letter-spacing: .01em; }
+.atalhos { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+button {
+  font: inherit; cursor: pointer; border-radius: 999px; border: 2px solid var(--tinta);
+  background: var(--folha); color: var(--tinta-forte); padding: 8px 16px; font-weight: 600;
+  min-height: 44px;
+}
+button:hover { background: var(--tinta); color: var(--papel); }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--laranja-texto); outline-offset: 2px;
+}
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+form {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; align-items: end; background: var(--folha);
+  border: 1.5px solid var(--linha); border-radius: var(--raio); padding: 20px;
+}
+label { display: grid; gap: 6px; font-weight: 600; }
+select { font: inherit; width: 100%; min-height: 44px; }
+select {
+  padding: 10px; border-radius: 8px; border: 1.5px solid var(--tinta-suave);
+  background: #fff; color: var(--tinta-forte);
+}
+#botao-ver {
+  background: var(--laranja-texto); border-color: var(--laranja-texto); color: #fff;
+  font-size: 1.05rem; padding: 12px 22px;
+}
+#botao-ver:hover { background: var(--laranja-texto); color: #fff; }
+.erro { color: #b91c1c; font-weight: 700; margin: 0; grid-column: 1 / -1; }
+.erro:empty { display: none; }
+.resumo { font-size: 1.12rem; font-weight: 700; color: var(--verde-forte); margin: 20px 0 6px; }
+.consulta-api { color: var(--tinta-suave); margin: 0 0 8px; overflow-wrap: anywhere; }
+code {
+  background: #f3e5cd; border-radius: 6px; padding: 2px 7px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em;
+}
+.folha {
+  background: var(--folha); border: 1.5px solid var(--linha); border-top: 10px solid var(--tinta);
+  border-radius: var(--raio); padding: 20px; margin-top: 14px;
+}
+.folha h3 { font-family: var(--fonte-titulo); color: var(--tinta); margin: 0 0 4px; font-size: 1.5rem; }
+.folha .regra { margin: 0 0 16px; color: var(--tinta-suave); }
+.grade {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 720px;
+}
+.grade .cabeca {
+  font-weight: 800; font-size: .8rem; letter-spacing: .12em; color: var(--laranja-texto);
+  text-align: center; padding: 6px 0;
+}
+.grade .dia {
+  border: 1.5px solid var(--linha); border-radius: 8px; min-height: 52px;
+  display: grid; place-items: center; font-weight: 600; background: var(--papel);
+  padding: 4px; text-align: center;
+}
+.grade .dia.fora { border-color: transparent; background: transparent; }
+.grade .dia.fim-de-semana { color: var(--tinta-suave); }
+.grade .dia.feriado { color: var(--laranja-texto); border-style: dashed; }
+.grade .dia.pagamento {
+  background: var(--verde-forte); border-color: var(--verde-forte); color: #fff;
+  font-size: 1.25rem; font-weight: 800; box-shadow: 0 0 0 3px var(--folha), 0 0 0 6px var(--verde);
+}
+.grade .dia.pagamento small { display: block; font-size: .68rem; letter-spacing: .1em; }
+.legenda { margin: 14px 0 0; font-size: .92rem; color: var(--tinta-suave); }
+.quadro {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px; margin-top: 14px;
+}
+.cartao {
+  background: var(--folha); border: 1.5px solid var(--linha); border-top: 8px solid var(--tinta);
+  border-radius: var(--raio); padding: 18px; display: grid; gap: 8px; align-content: start;
+}
+.cartao.estimativa { border-top-color: var(--laranja); }
+.cartao h3 { margin: 0; font-size: 1.12rem; color: var(--tinta-forte); }
+.cartao .valor {
+  font-family: var(--fonte-titulo); font-size: 1.9rem; font-weight: 800; color: var(--tinta);
+  line-height: 1.1;
+}
+.selo {
+  justify-self: start; letter-spacing: .14em; text-transform: uppercase;
+  font-size: .75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px;
+  background: #e8f0e9; color: var(--verde-forte); border: 1.5px solid var(--verde);
+}
+.estimativa .selo { background: #fbeedd; color: var(--laranja-texto); border-color: var(--laranja); }
+.cartao p { margin: 0; }
+.fonte { font-size: .88rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
+.formula { font-weight: 700; color: var(--verde-forte); }
+.vazio {
+  background: var(--folha); border: 1.5px dashed var(--tinta-suave);
+  border-radius: var(--raio); padding: 18px;
+}
+.skeleton {
+  height: 120px; border-radius: 10px;
+  background: linear-gradient(100deg, #eadfc8 40%, #fff6e6 50%, #eadfc8 60%);
+  background-size: 200% 100%; animation: virar 1.2s infinite;
+}
+@keyframes virar { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.api { margin-top: 34px; background: var(--folha); border: 1.5px solid var(--linha);
+  border-radius: var(--raio); padding: 20px; }
+footer {
+  background: var(--tinta-forte); color: var(--papel); text-align: center;
+  padding: 18px; font-size: .92rem;
+}
+@media (max-width: 560px) {
+  .contadores div { min-width: 140px; flex: 1; }
+  form { grid-template-columns: 1fr; }
+  .quadro { grid-template-columns: 1fr; }
+  .grade .dia { min-height: 44px; font-size: .92rem; }
+  .grade .dia.pagamento { font-size: 1.05rem; }
+}

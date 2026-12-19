@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="beneficio-2027-api: calendário de parede dos valores de 2027. Piso do INSS, BPC, limite de renda, MEI e seguro-desemprego a partir do salário mínimo projetado de R$ 1.743,00, com fonte, data e o dia do pagamento por final do benefício.">
+<title>beneficio-2027-api: calendário dos valores de 2027</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="beneficio-2027-api">
+<meta property="og:description" content="Valores de 2027 e calendário de pagamento do INSS com fonte e data.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="calendario-topo">
+  <div class="espiral" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="linha-meses" aria-hidden="true"><span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span><span>JUL</span><span>AGO</span><span>SET</span><span>OUT</span><span>NOV</span><span>DEZ</span></div>
+  <h1>Quanto vale em 2027,<br>e em que dia cai?</h1>
+  <p class="subtitulo">O salário mínimo de 2027 foi projetado em <strong>R$ 1.743,00</strong>
+  pelo Ministério do Planejamento e pelo IBGE em <strong>11/12/2026</strong>. Esse número muda
+  o piso do INSS, o BPC, o limite de renda, o MEI e o seguro-desemprego ao mesmo tempo.
+  Aqui cada valor vem com <strong>fonte, data e validade</strong>, e o dia do pagamento sai
+  do <strong>final do seu benefício</strong>.</p>
+  <div class="contadores" aria-label="Valores principais de 2027">
+    <div><strong>R$ 1.743,00</strong><span>piso do INSS e BPC</span></div>
+    <div><strong>R$ 435,75</strong><span>limite de renda do BPC por pessoa</span></div>
+    <div><strong>5 últimos</strong><span>dias úteis pagam os finais 1 a 5</span></div>
+  </div>
+  <p class="nota-topo">Valor projetado: o decreto de fixação ainda não tinha sido publicado na coleta de 19/12/2026. O teto do INSS aparece como estimativa declarada, nunca como oficial.</p>
+</header>
+<main id="conteudo">
+<div class="faixa" role="note">
+  <strong>Aviso do calendário:</strong> conteúdo educativo com fonte e data. Não é
+  aconselhamento jurídico e não substitui o decreto, a portaria do teto nem o calendário
+  oficial do INSS. Esta página roda <strong>só no seu navegador</strong>: nada é enviado
+  nem gravado, e nenhum número de benefício completo é pedido.
+</div>
+  <section class="controles" aria-labelledby="titulo-controles">
+    <h2 id="titulo-controles">Marque o seu dia</h2>
+    <div class="atalhos" aria-label="Exemplos rápidos">
+      <button type="button" data-exemplo="final1">Final 1 em janeiro</button>
+      <button type="button" data-exemplo="final7">Final 7 em fevereiro</button>
+      <button type="button" data-exemplo="final0">Final 0 em dezembro</button>
+      <button type="button" data-exemplo="limpar">Limpar a escolha</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label>Final do benefício
+        <select id="final">
+          <option value="">Escolha o final</option>
+          <option value="0">Final 0</option>
+          <option value="1" selected>Final 1</option>
+          <option value="2">Final 2</option>
+          <option value="3">Final 3</option>
+          <option value="4">Final 4</option>
+          <option value="5">Final 5</option>
+          <option value="6">Final 6</option>
+          <option value="7">Final 7</option>
+          <option value="8">Final 8</option>
+          <option value="9">Final 9</option>
+        </select>
+      </label>
+      <label>Mês da competência
+        <select id="mes">
+          <option value="1" selected>Janeiro</option>
+          <option value="2">Fevereiro</option>
+          <option value="3">Março</option>
+          <option value="4">Abril</option>
+          <option value="5">Maio</option>
+          <option value="6">Junho</option>
+          <option value="7">Julho</option>
+          <option value="8">Agosto</option>
+          <option value="9">Setembro</option>
+          <option value="10">Outubro</option>
+          <option value="11">Novembro</option>
+          <option value="12">Dezembro</option>
+        </select>
+      </label>
+      <label>Ano
+        <select id="ano">
+          <option value="2026">2026</option>
+          <option value="2027" selected>2027</option>
+          <option value="2028">2028</option>
+        </select>
+      </label>
+      <button id="botao-ver" type="submit">Marcar no calendário</button>
+      <p id="erro" class="erro" role="alert"></p>
+    </form>
+    <p id="resumo" class="resumo" role="status"></p>
+    <p class="consulta-api">A mesma resposta pela API local:
+      <code id="consulta">GET /v1/calendario?final=1&amp;ano=2027&amp;mes=1</code></p>
+  </section>
+  <section aria-labelledby="titulo-calendario">
+    <h2 id="titulo-calendario" class="titulo-quadro">Folha do mês</h2>
+    <div id="folha" class="folha" aria-busy="true"><article class="cartao estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-cartao" aria-hidden="true"></div><p>Virando a folha do calendário…</p></article></div>
+    <p id="vazio" class="vazio" data-estado="vazio" hidden>Nenhum final escolhido ainda.
+    Escolha o último dígito do número do benefício, sem o dígito verificador, e o mês da
+    competência para ver o dia do pagamento marcado na folha.</p>
+  </section>
+  <section aria-labelledby="titulo-valores">
+    <h2 id="titulo-valores" class="titulo-quadro">Valores de 2027, com fonte e data</h2>
+    <div id="quadro" class="quadro" aria-busy="true"><article class="cartao estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-cartao" aria-hidden="true"></div><p>Conferindo os valores na fonte…</p></article></div>
+  </section>
+  <section class="api" aria-labelledby="titulo-api">
+    <h2 id="titulo-api">Para quem desenvolve</h2>
+    <p>API livre local: <code>GET /v1/valores?ano=2027</code> devolve cada valor em centavos
+    com fórmula, natureza, fonte, data, vigência e validade;
+    <code>GET /v1/calendario?final=1&amp;ano=2027&amp;mes=1</code> devolve o dia do pagamento;
+    <code>POST /v1/webhook/mudanca</code> monta os eventos assinados de vigência e revisão;
+    OpenAPI em <code>/openapi.json</code>, cache com ETag e auditoria sem dado pessoal.
+    Detalhes no README do repositório.</p>
+  </section>
+</main>
+<footer>beneficio-2027-api · dados <span id="versao-dados">2026.12.19</span> · nenhum dado sai desta página</footer>
+<script src="app.js"></script>
+<div class="sr-only" aria-live="polite" id="avisos"></div>
+</body>
+</html>

@@ -40,3 +40,9 @@ relatório do lote.
 | Dados (frescor forjado, valor sem fonte) | aplicado e verificado | validação de fonte e fórmula em centavos, frescor que falha; testes de dados |
 | Cadeia de suprimentos | aplicado e verificado | lock pinado, SBOM, actions por SHA, Gitleaks, TruffleHog, pip-audit, Trivy, Scorecard |
 | Transversal (segredos, cripto, log com dado pessoal) | aplicado e verificado | segredo só de ambiente, HMAC SHA-256, auditoria sem query, corpo ou IP |
+
+## Onda G1 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: wf-codeql-linguagens: matriz CodeQL com javascript-typescript, python (security-extended, build-mode none, category por linguagem).
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.

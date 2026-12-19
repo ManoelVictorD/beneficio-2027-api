@@ -1,5 +1,7 @@
 # beneficio-2027-api
 
+![Tela inicial em desktop, baseline visual versionada](tests/visual-baselines/desktop.png)
+
 **Quanto vale o benefício em 2027, e em que dia o pagamento cai?**
 
 O salário mínimo de 2027 foi projetado em **R$ 1.743,00** pelo Ministério do

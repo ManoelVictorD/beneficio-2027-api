@@ -32,7 +32,7 @@ neste nascimento: tudo o que está acima, no primeiro commit.
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
 
-## Auditoria especializada — 2026-12-21 (AUD-02 layout / A149, Frente B)
+## Auditoria especializada - 2026-12-21 (AUD-02 layout / A149, Frente B)
 
 Erro medido ao vivo nas Pages na auditoria das 05:30: overflow horizontal de 31px em 320px (coluna DOM do calendário 315-351px).
 Correção na mesma passada, na raiz: grade do calendário com repeat(7, minmax(0,1fr)), células com min-width:0 e respiros menores até 360px. Regressão nomeada

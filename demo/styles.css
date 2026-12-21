@@ -180,3 +180,19 @@ footer {
   .grade .dia { min-height: 44px; font-size: .92rem; }
   .grade .dia.pagamento { font-size: 1.05rem; }
 }
+
+/* AUD-02 21/12/2026: em 320px a coluna DOM do calendário (315-351px)
+   estourava a página: repeat(7, 1fr) não encolhia abaixo do conteúdo
+   (cabeçalho com letter-spacing largo dentro de folha com padding).
+   Colunas minmax(0,1fr) e respiros menores no celular. */
+.grade { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.grade .cabeca, .grade .dia { min-width: 0; }
+@media (max-width: 360px) {
+  main { padding-left: 12px; padding-right: 12px; }
+  .folha { padding: 14px 10px; }
+  .grade { gap: 4px; }
+  .grade .cabeca { font-size: .68rem; letter-spacing: .04em; }
+  .grade .dia { padding: 2px; }
+  .calendario-topo { padding-left: 14px; padding-right: 14px; }
+  .contadores div { min-width: min(140px, 100%); }
+}

@@ -1,4 +1,5 @@
 """Regressao AUD-02 21/12/2026: coluna DOM 315-351px em 320px."""
+
 from pathlib import Path
 
 CSS = (Path(__file__).resolve().parents[1] / "demo/styles.css").read_text(encoding="utf-8")

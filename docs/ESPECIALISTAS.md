@@ -51,3 +51,30 @@ relatório do lote.
 
 - ESP-18 Documentação e DX: PASSA nesta passada. Criado `llms.txt` na raiz com título, resumo coerente com o README e links só para arquivos existentes, conferidos um a um. Índice Diátaxis em `docs/DOCUMENTACAO.md` separando tutorial, guia de tarefa, referência e explicação sobre os documentos que existem, com modo ausente registrado quando for o caso, sem conteúdo inventado.
 - ESP-19 Release e supply chain: PASSA nesta passada no recorte conferido. `SECURITY.md` ganhou tabela de versões suportadas verdadeira para a versão real do repo (1.0.0), preservado o canal de reporte já existente. CHANGELOG conferido contra essa versão. Sem docs/RELEASE.md próprio até esta data: lacuna registrada, nenhum guia inventado.
+
+## ESP-15 a ESP-21 (2026-12-26)
+
+- ESP-15 N/A: a demonstração em `demo/index.html` apresenta o calendário
+  de valores em tabela e texto; não há imagem de conteúdo raster. A
+  captura de baseline visual é prova de teste, não conteúdo da página,
+  e não entra em `srcset`.
+- ESP-16 PASSA: título descritivo próprio da demonstração, nomeando o
+  calendário dos valores de 2027. A API em si não tem página; a única
+  vista web é essa, sem roteamento interno.
+- ESP-17 PASSA: varredura em Python e JavaScript sem captura vazia no
+  código de produto. Configuração inválida e chave ausente em produção
+  recusam a subida com erro nomeado, e erro de entrada responde com
+  motivo, em vez de ser engolido.
+- ESP-18 PASSA, completado nesta passada: o `.env.example` já trazia
+  ambiente, chave, segredo de webhook, limites e documentação; entrou
+  `BENEFICIO_DADOS`, o caminho alternativo do arquivo de valores, mais as
+  variáveis opcionais de ferramenta. Nenhum valor real versionado.
+- ESP-19 PASSA, verificado: workflow `dependency-review.yml` em pull
+  request, action por SHA completo registrada no `actions.lock` e
+  reprovação em severidade alta de dependência nova ou atualizada.
+- ESP-20 PASSA: `docs/SLO.md` define chamado de pessoa para API ou
+  demonstração fora do ar e para valor divergente da fonte oficial,
+  separando assinatura de webhook recusada e orçamento de latência do CI.
+- ESP-21 N/A: os valores de 2027 são dado oficial versionado servido por
+  API determinística; não há modelo treinado nem serviço de modelo, logo
+  não há esquema de treino para validar.

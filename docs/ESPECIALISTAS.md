@@ -78,3 +78,9 @@ relatório do lote.
 - ESP-21 N/A: os valores de 2027 são dado oficial versionado servido por
   API determinística; não há modelo treinado nem serviço de modelo, logo
   não há esquema de treino para validar.
+- Correção pós-cético (2026-12-26, mesma passada): a verificação
+  independente achou duas capturas vazias ao limpar rotas no
+  `scripts/qa-visual.mjs`, que a afirmação sobre o código de produto
+  não cobria. Cada uma agora registra o aviso no stderr do script,
+  sem mudar o que reprova, e a varredura refeita não deixou captura
+  vazia sem registro nem justificativa neste repositório.

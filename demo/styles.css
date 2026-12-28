@@ -131,7 +131,7 @@ code {
   background: var(--verde-forte); border-color: var(--verde-forte); color: #fff;
   font-size: 1.25rem; font-weight: 800; box-shadow: 0 0 0 3px var(--folha), 0 0 0 6px var(--verde);
 }
-.grade .dia.pagamento small { display: block; font-size: .68rem; letter-spacing: .1em; }
+.grade .dia.pagamento small { display: block; font-size: .6rem; letter-spacing: 0; line-height: 1.15; overflow-wrap: anywhere; }
 .legenda { margin: 14px 0 0; font-size: .92rem; color: var(--tinta-suave); }
 .quadro {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
